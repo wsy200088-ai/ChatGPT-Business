@@ -379,6 +379,27 @@ details p{margin:10px 0 0;color:var(--muted)}
 footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--muted);font-size:14px}
 footer a{color:var(--muted)}
 a{color:var(--accent)}
+
+/* 額度用完時：示意畫面 */
+.qflow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.qflow .card{border-top:4px solid var(--accent)}
+.mock{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;font-size:15px}
+.mock-cap{background:var(--bg);border-bottom:1px solid var(--line);padding:8px 14px;font-size:13px;color:var(--muted);font-weight:700}
+.mock-body{padding:16px}
+.mk-in{border:1px solid var(--line);border-radius:18px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted)}
+.mk-hot{border:2px solid var(--warm);border-radius:999px;padding:3px 12px;color:var(--ink);font-weight:700;white-space:nowrap}
+.mk-sl{display:flex;justify-content:space-between;font-size:13px;margin-top:6px}
+.mk-ln{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--accent-soft),var(--accent),var(--warm));margin-top:16px}
+.mk-bar{height:10px;border-radius:10px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.mk-bar i{display:block;height:100%;background:var(--accent)}
+.mk-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mk-sm{font-size:13px;color:var(--muted)}
+.mk-btn{display:inline-block;background:var(--accent);color:var(--surface);border-radius:999px;padding:4px 16px;font-weight:700}
+.qno{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--warm);color:var(--surface);font-size:13px;font-weight:800;margin-right:6px;flex:none}
+.qlist{margin:0;padding-left:22px}.qlist li{margin:6px 0}
+#applyText{white-space:pre-wrap;margin:0;font-family:inherit}
+#copyApply{font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--accent);color:var(--surface);padding:8px 20px;cursor:pointer;margin-top:12px}
+@media (max-width:760px){.qflow{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -437,7 +458,7 @@ a{color:var(--accent)}
     </section>
   </div>
 
-  <div class="dk-ver">第 26 版・2026/12/18</div>
+  <div class="dk-ver">第 27 版・2026/12/20</div>
   <div class="dk-num" id="dkNum"></div>
   <div class="dk-hint">← → ↑ ↓・滾輪・點一下 翻頁｜N 備註｜M 詳細資料</div>
   <nav class="dk-nav" aria-label="翻頁"><button type="button" class="ar" id="dkPrev" aria-label="上一頁">‹</button><div class="dk-dots" id="dkDots"></div><button type="button" class="ar" id="dkNext" aria-label="下一頁">›</button></nav>
@@ -466,6 +487,7 @@ a{color:var(--accent)}
     <button role="tab" id="t-start" aria-controls="start" aria-selected="false">開始使用・搬家</button>
     <button role="tab" id="t-rules" aria-controls="rules" aria-selected="false">約定・規則</button>
     <button role="tab" id="t-faq" aria-controls="faq" aria-selected="false">常見問題</button>
+    <button role="tab" id="t-quota" aria-controls="quota" aria-selected="false">額度用完時</button>
   </div>
 </nav>
 
@@ -607,7 +629,7 @@ a{color:var(--accent)}
     <h2>額度怎麼算？用完了怎麼辦？</h2>
     <div class="grid g2">
       <div class="card"><h3>額度是每個人自己的</h3><p class="muted">一般同仁是 Standard 席位。額度跟著每個人走，<strong>不是大家共用，也不能借用別人沒用完的</strong>。用進階（思考型）模型聊天、產生圖片、語音，和用 Codex（ChatGPT 桌面版裡，交代任務讓 AI 自己做到完的功能），扣的是你自己的額度；一般的 Instant 快速對話不扣。Standard 有「每 5 小時」和「每週」兩道限制，剩多少、什麼時候恢復，看 設定 → 用量。Premium 沒有「每 5 小時」的限制、額度比較大。工作上常常不夠用時告訴經營戰略組，由經營戰略組判斷是否改成 Premium。所有方案都有合理使用的限制。</p></div>
-      <div class="card"><h3>用完時，照這個順序</h3><p class="muted">① 先用自己的「重置」：設定 → 用量 如果有可用的重置，就先用（重置是讓額度提早恢復，不會刪掉對話；是 OpenAI 不定期提供的，不是每次都有，有到期日；手機看不到）。<br>② 等額度恢復；這段時間，一般的 Instant 對話通常還能用。<br>③ 工作上常常不夠用，告訴經營戰略組。</p></div>
+      <div class="card"><h3>用完時，照這個順序</h3><p class="muted">① 先用自己的「重置」：設定 → 用量 如果有可用的重置，就先用（重置是讓額度提早恢復，不會刪掉對話；是 OpenAI 不定期提供的，不是每次都有，有到期日；手機 App 不能用）。<br>② 等額度恢復；這段時間，一般的 Instant 對話還能用。<br>③ 還是不夠，提出申請，公司評估是否開放點數。<br>詳細做法見<a href="#quota" data-quota>「額度用完時」</a>分頁。</p></div>
     </div>
   </div>
 </section>
@@ -796,7 +818,7 @@ a{color:var(--accent)}
     <span class="eyebrow">其他規則</span>
     <h2>遇到這些情況</h2>
     <div class="grid g2">
-      <div class="card"><h3>用量用完了</h3><p class="muted">先用自己的「重置」（設定 → 用量），再等額度恢復。工作上常常不夠用的話，告訴經營戰略組。</p></div>
+      <div class="card"><h3>用量用完了</h3><p class="muted">先用自己的「重置」（設定 → 用量），再等額度恢復。還是不夠，可以申請開放點數。詳細做法見<a href="#quota" data-quota>「額度用完時」</a>分頁。</p></div>
       <div class="card"><h3>AI 不能用的時候</h3><p class="muted">系統故障或連不上時，改用原本的做法。重要的成果和資料存在公司的空間（Confluence、SharePoint、OneDrive），不要只留在對話裡。</p></div>
       <div class="card"><h3>外部連結（App、MCP）</h3><p class="muted">讓 AI 連到公司資料的，只有公司核准的連結（例如 8TDB）。ChatGPT（Codex）和 Claude（Claude Code）都適用同樣的規定。不要自己把 AI 連到沒有核准的服務，也不要把系統帳密、金鑰交給 AI 或貼進對話。</p></div>
       <div class="card"><h3>放錯了怎麼辦</h3><p class="muted">不小心把不能放的資料放進去，或帳號可能被別人知道，請立刻告訴經營戰略組。主動回報不會被追究。</p></div>
@@ -815,7 +837,7 @@ a{color:var(--accent)}
       <details><summary>我一定要合併嗎？</summary><p>不一定。目前官方沒有提供 Business 強制合併的功能，你也可以保持分開、自己帶記憶過來（路線 B 的做法）。公司建議合併，是因為最省手續；但要注意，用公司信箱註冊的帳號，就算保持分開，離職後失去公司信箱也可能進不去，所以私人用途建議另外用自己的信箱開帳號。</p></details>
       <details><summary>我自己付費的 Plus 怎麼辦？</summary><p>個人帳號是公司信箱、在網頁付費的人，合併時會自動取消並退還沒用到的部分。用手機訂閱的，要自己到手機取消。個人帳號是 Gmail 的人不會自動取消。連上公司帳號後，個人帳號請在 1/29 前三選一：<strong>解約</strong>／<strong>自費續用</strong>（私人用）／<strong>改用免費版</strong>。<strong>個人 Plus 的費用申請看收據的起始日：起始日在 1/29（五）（含）以後的不受理（例：1/26〜2/26 受理；1/29〜2/28 不受理）。</strong></p></details>
       <details><summary>匯出資料要等多久？</summary><p>最多可能要 7 天，收到信後下載連結 24 小時內有效，收到就馬上下載。公司工作區不能自己匯出，要匯出請在合併前、從個人工作區申請。</p></details>
-      <details><summary>功能或用量會比現在少嗎？</summary><p>工作上常用的功能，Business 都有；少數個人方案才有的功能（例如付費買重置）沒有，新功能也可能比較晚開放。額度是每個人自己的，用完時的做法見「Plus 和 Business」分頁的「用量」。</p></details>
+      <details><summary>功能或用量會比現在少嗎？</summary><p>工作上常用的功能，Business 都有；少數個人方案才有的功能（例如付費買重置）沒有，新功能也可能比較晚開放。額度是每個人自己的，用完時的做法見<a href="#quota" data-quota>「額度用完時」</a>分頁。</p></details>
       <details><summary>8TDB 的鑰匙可以給同事用嗎？</summary><p>不行。鑰匙一人一把，看得到的數據依每個人的組・處・職位決定。不轉寄、不貼進對話或群組。遺失或不小心外流，在入口網站按「申請重發」，舊的會停用。</p></details>
       <details><summary>離職時，公司帳號怎麼辦？</summary><p>公司帳號會停用，裡面的對話和檔案屬於公司。私人的內容，一開始就放在自己的個人帳號。</p></details>
       <details><summary>資料會被拿去訓練 AI 嗎？</summary><p>公司工作區的資料，預設不用於模型訓練。</p></details>
@@ -847,6 +869,129 @@ a{color:var(--accent)}
   </div>
 </section>
 
+<!-- ================= 額度用完時 ================= -->
+<section class="panel" id="quota" role="tabpanel" aria-labelledby="t-quota" hidden>
+  <div class="block">
+    <span class="eyebrow">額度用完時</span>
+    <h2>照順序做這 3 步</h2>
+    <p class="lead">先省著用，用完先重置，還是不夠再申請。額度用完的時候，一般的 Instant 文字對話還是可以用。</p>
+    <div class="qflow">
+      <div class="card"><h3>1. 還有額度時</h3><p class="muted">確認現在用的模型適不適合這件工作。</p></div>
+      <div class="card"><h3>2. 額度用完了</h3><p class="muted">看自己有沒有可用的「重置」，有就先用。</p></div>
+      <div class="card"><h3>3. 重置後還是不夠</h3><p class="muted">提出申請，公司看使用狀況，評估是否開放點數。</p></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="eyebrow">步驟 1｜還有額度時</span>
+    <h2>確認模型是不是適合這件工作</h2>
+    <p class="lead">同樣一件事，用不同的模型，額度減少的速度差很多。</p>
+    <div class="grid g2">
+      <div class="mock">
+        <div class="mock-cap">示意圖｜在輸入框看現在的模型</div>
+        <div class="mock-body">
+          <div class="mk-in"><span>輸入訊息…</span><span class="mk-hot">Instant ▾</span></div>
+          <div class="mk-ln"></div>
+          <div class="mk-sl"><span>Instant<br><span class="mk-sm">不扣額度</span></span><span style="text-align:right">思考程度越高<br><span class="mk-sm">通常扣得越快</span></span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>3 個檢查</h3>
+        <ol class="qlist">
+          <li><strong>看輸入框的模型名稱。</strong>按一下名稱會出現滑桿。先從 Instant 開始，答案不夠好再往右調一格。</li>
+          <li><strong>看有沒有自動切換。</strong>用 Instant 時，ChatGPT 也可能自動改用較高的思考程度，那一次會扣額度。不想自動切換，到 <span class="path">設定 → 一般（General）</span> 關掉「Higher Intelligence」。</li>
+          <li><strong>做大工作前，先看剩多少。</strong>到 <span class="path">設定 → 用量（Usage）</span> 看剩餘額度和恢復時間。</li>
+        </ol>
+      </div>
+    </div>
+    <div class="scroll" style="margin-top:18px">
+      <table class="tbl">
+        <thead><tr><th style="width:130px">扣額度的速度</th><th style="width:300px">模型・功能</th><th>適合的工作</th></tr></thead>
+        <tbody>
+          <tr><td class="lv">🟢 不扣</td><td>Instant 的文字對話</td><td>一般問答、翻譯、改寫、寫信、整理短文</td></tr>
+          <tr><td class="lv">🟢 慢</td><td>名稱有 Luna 的模型</td><td>步驟簡單、但份量多的工作</td></tr>
+          <tr><td class="lv">🟡 中等</td><td>GPT-6.2 Sol、GPT-6.3 Astra、名稱有 Terra 的模型</td><td>分析數據、比較方案、整理長文件</td></tr>
+          <tr><td class="lv">🔴 快</td><td>GPT-6 Astra、GPT-6.2 Astra（約是 GPT-6.2 Sol 的 3 倍）、Pro、最高的幾段思考程度</td><td>只用在其他模型做不好的困難工作，做完就調回來</td></tr>
+          <tr><td class="lv">🔴 另外會扣</td><td>產生圖片、語音、深入研究（Deep research）、用 Codex 做的工作</td><td>需要時再用。從 Instant 開始的也會扣</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="font-size:14px;margin-top:8px">速度依 OpenAI 公布的一般席位（Standard）估計整理（2026/12/20）。模型會更換，畫面上看不到的就是目前沒有開放。</p>
+    <div class="info"><strong>讓額度用久一點</strong><p>一次把目的、對象、格式和長度說清楚。只放需要的檔案和日期範圍。不急的工作不要開 Fast（加速）。</p></div>
+  </div>
+
+  <div class="block">
+    <span class="eyebrow">步驟 2｜額度用完了</span>
+    <h2>先用自己的「重置」</h2>
+    <p class="lead">重置會讓額度提早恢復，不會刪掉對話。請用電腦操作，手機 App 不能用。</p>
+    <div class="grid g2">
+      <div class="mock">
+        <div class="mock-cap">示意圖｜用量頁面（實際畫面可能不同）</div>
+        <div class="mock-body">
+          <div class="mk-row"><b>每 5 小時</b><span>剩 0%</span></div>
+          <div class="mk-bar"><i style="width:0"></i></div><div class="mk-sm">顯示恢復的時間</div>
+          <div class="mk-row" style="margin-top:12px"><b>每週</b><span>剩 35%</span></div>
+          <div class="mk-bar"><i style="width:35%"></i></div><div class="mk-sm">顯示恢復的日期</div>
+          <div class="mk-row" style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px;align-items:center"><span><span class="qno">2</span><span class="mk-hot">1 reset available</span></span><span class="mk-sm">有到期日</span></div>
+          <div class="mk-row" style="margin-top:14px;align-items:center"><span><span class="qno">3</span>確認恢復的額度和到期日</span><span class="mk-btn">確認</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>操作路徑</h3>
+        <ol class="qlist">
+          <li>打開用量頁面。<br>網頁版：<span class="path">設定 → 用量（Usage）</span><br>電腦版：<span class="path">Settings → Usage &amp; billing</span></li>
+          <li>按「<strong>1 reset available</strong>」或「<strong>Full reset</strong>」（數字是可用的次數）。</li>
+          <li>看清楚會恢復哪些額度和到期日，再按確認。</li>
+        </ol>
+        <p class="muted" style="margin-top:10px">沒看到這個選項，就是目前沒有可用的重置。重置由 OpenAI 不定期發放，不是每個人都有。</p>
+      </div>
+    </div>
+    <div class="scroll" style="margin-top:18px">
+      <table class="tbl">
+        <thead><tr><th style="width:300px">你的狀況</th><th>建議</th></tr></thead>
+        <tbody>
+          <tr><td>「每 5 小時」用完，很快就會恢復</td><td>先用 Instant，等它恢復。把重置留到更需要的時候。</td></tr>
+          <tr><td>「每週」用完，或工作很急</td><td>使用重置。「每 5 小時」和「每週」的額度會一起恢復。</td></tr>
+          <tr><td>重置快到期，額度也用了一些</td><td>到期前用掉。過期就不能用了。</td></tr>
+          <tr><td>沒有可用的重置</td><td>先用 Instant，等額度恢復。等不及再看步驟 3。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><strong>按下確認後不能取消</strong><p>重置用掉就沒有了，按之前先看一次恢復時間。</p></div>
+  </div>
+
+  <div class="block">
+    <span class="eyebrow">步驟 3｜重置後還是不夠</span>
+    <h2>申請開放點數</h2>
+    <p class="lead">點數是額度用完後，由公司另外付費的用量。公司會看你的使用狀況，評估是否開放。</p>
+    <div class="grid g2">
+      <div class="card">
+        <h3>申請的流程</h3>
+        <ol class="qlist">
+          <li>確認步驟 1 和步驟 2 都做過了。</li>
+          <li>複製右邊的內容，填好後寄給<strong>經營戰略組 王詩雅</strong>。</li>
+          <li>公司看使用狀況評估，再告訴你結果。</li>
+          <li>等待的時候，先用 Instant，或等額度恢復。</li>
+        </ol>
+        <p class="muted" style="margin-top:10px">畫面上如果出現「Request usage」，也請先用這裡的方式申請。</p>
+      </div>
+      <div class="card">
+        <h3>申請內容（可以複製）</h3>
+        <div class="prompt"><p id="applyText">【ChatGPT Business 點數申請】
+姓名／組別：
+用完的額度：每 5 小時／每週
+畫面上的恢復時間：
+主要用的模型：
+正在做的工作：
+是否用過重置：用過／沒有可用的重置
+希望什麼時候前可以用：</p></div>
+        <button type="button" id="copyApply">複製申請內容</button>
+        <p class="muted" style="margin-top:10px">不要寫顧客資料，也不要寫密碼或鑰匙。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
@@ -859,8 +1004,12 @@ a{color:var(--accent)}
       <a href="https://help.openai.com/en/articles/8542216">成員、席位與角色</a>・
       <a href="https://help.openai.com/en/articles/20001067">管理帳號的資料存取</a>・
       <a href="https://help.openai.com/en/articles/7967234">多重驗證</a>
+      ｜（2026/12/20 確認）
+      <a href="https://help.openai.com/en/articles/12003714">Business 的模型與用量</a>・
+      <a href="https://help.openai.com/en/articles/20001354">選擇模型</a>・
+      <a href="https://help.openai.com/en/articles/20001498">重置的用法</a>
     </p>
-    <p class="ver">第 26 版・2026/12/18</p>
+    <p class="ver">第 27 版・2026/12/20</p>
   </div>
 </footer>
 
@@ -888,6 +1037,14 @@ a{color:var(--accent)}
   });
   var h=location.hash.replace('#','');
   if(document.getElementById(h)&&document.getElementById(h).getAttribute('role')==='tabpanel')show(h);
+
+  // 額度用完時：頁內連結、複製申請內容
+  document.querySelectorAll('[data-quota]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();document.getElementById('t-quota').click();});});
+  document.getElementById('copyApply').addEventListener('click',function(){
+    var b=this,el=document.getElementById('applyText');
+    function ok(m){b.textContent=m;setTimeout(function(){b.textContent='複製申請內容';},1800);}
+    (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(el.textContent):Promise.reject()).then(function(){ok('已複製');},function(){var r=document.createRange();r.selectNodeContents(el);var g=getSelection();g.removeAllRanges();g.addRange(r);ok('已選取，請按 Ctrl+C');});
+  });
 
   // route chooser
   var state={};
@@ -1011,7 +1168,7 @@ a{color:var(--accent)}
     caps.forEach(function(c,i){c.dataset.code='S'+(i+1)+'-T';});
     pgs.forEach(function(p,i){var n=0;[].slice.call(p.querySelectorAll('.an,.dk-tb tr')).forEach(function(el){if(el.closest('[data-code]')&&el.closest('[data-code]')!==el&&el.closest('.dk-pg')===p&&el.closest('[data-code]').closest('.dk-pg')===p)return;el.dataset.code='S'+(i+1)+'-'+(++n);});});
     // 詳細資料：分頁代號-區塊-項目（例：開始-3-2）
-    var TAB={intro:'導讀',diff:'比較',start:'開始',rules:'約定',faq:'問答',admin:'管理'};
+    var TAB={intro:'導讀',diff:'比較',start:'開始',rules:'約定',faq:'問答',quota:'額度',admin:'管理'};
     $$('section.panel').forEach(function(sec){var t=TAB[sec.id]||sec.id;
       [].slice.call(sec.querySelectorAll(':scope > .block')).forEach(function(b,bi){
         b.dataset.code=t+'-'+(bi+1);
