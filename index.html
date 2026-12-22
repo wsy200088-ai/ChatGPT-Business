@@ -397,8 +397,8 @@ a{color:var(--accent)}
 .mk-btn{display:inline-block;background:var(--accent);color:var(--surface);border-radius:999px;padding:4px 16px;font-weight:700}
 .qno{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--warm);color:var(--surface);font-size:13px;font-weight:800;margin-right:6px;flex:none}
 .qlist{margin:0;padding-left:22px}.qlist li{margin:6px 0}
-#applyText{white-space:pre-wrap;margin:0;font-family:inherit}
-#copyApply{font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--accent);color:var(--surface);padding:8px 20px;cursor:pointer;margin-top:12px}
+.cp{white-space:pre-wrap;margin:0;font-family:inherit}
+.cpbtn{font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--accent);color:var(--surface);padding:8px 20px;cursor:pointer;margin-top:12px}
 @media (max-width:760px){.qflow{grid-template-columns:1fr}}
 </style>
 </head>
@@ -440,7 +440,7 @@ a{color:var(--accent)}
       <h3 class="dk-sub an ri" style="--d:.85s">原本的個人 ChatGPT 帳號，是用哪個信箱？</h3>
       <div class="dk-g dk-g4" style="gap:16px">
         <div class="dk-c hi dk-mv an" style="--d:.95s"><b>公司信箱</b><span>一鍵合併進公司工作區。合併不能復原，私人的對話先刪掉</span></div>
-        <div class="dk-c dk-mv an" style="--d:1.05s"><b>Gmail 等個人信箱</b><span>用提示語整理工作的記憶，再放進公司帳號</span></div>
+        <div class="dk-c dk-mv an" style="--d:1.05s"><b>Gmail 等個人信箱</b><span>用一段提示詞整理工作的記憶，再貼到公司帳號</span></div>
         <div class="dk-c dk-mv an" style="--d:1.15s"><b>沒有帳號</b><span>說明會當天直接開始</span></div>
         <div class="dk-c dk-mv w an" style="--d:1.25s"><b>改過信箱／不記得</b><span>12/21 前先找經營戰略組，不要另開新帳號</span></div>
       </div>
@@ -458,7 +458,7 @@ a{color:var(--accent)}
     </section>
   </div>
 
-  <div class="dk-ver">第 27 版・2026/12/20</div>
+  <div class="dk-ver">第 28 版・2026/12/22</div>
   <div class="dk-num" id="dkNum"></div>
   <div class="dk-hint">← → ↑ ↓・滾輪・點一下 翻頁｜N 備註｜M 詳細資料</div>
   <nav class="dk-nav" aria-label="翻頁"><button type="button" class="ar" id="dkPrev" aria-label="上一頁">‹</button><div class="dk-dots" id="dkDots"></div><button type="button" class="ar" id="dkNext" aria-label="下一頁">›</button></nav>
@@ -690,20 +690,53 @@ a{color:var(--accent)}
 
   <div class="block route" id="routeB">
     <div class="route-head"><span class="badge">B</span><div><h2>個人帳號是用 Gmail 等個人信箱註冊的</h2><p class="muted" style="margin:0">兩個帳號不同，不能一鍵合併。把工作上的記憶整理後帶過來</p></div></div>
-    <div class="note"><strong>先看這 3 行</strong><p>① 所需時間：整理記憶約 30〜60 分鐘（匯出備份另外最多要等 7 天，可以先申請）。<br>② 最少要做：用提示語整理記憶 → 只留工作的部分 → 放進公司帳號的記憶。<br>③ 對話紀錄搬不過來；要留的話，申請匯出備份自己保存。</p></div>
-    <div class="info"><p><strong>先搞懂：記憶有兩層。</strong>「已儲存的記憶」是 ChatGPT 記下的事實，看得到、可以逐條複製；「對話紀錄參考」是它從過去聊天歸納出的偏好，沒辦法直接匯出，只能靠下面的提示語整理出來。另外，用「暫時對話」聊的內容、設成只用專案記憶的專案、記憶關閉期間的內容，都不會留在記憶裡。</p></div>
+    <div class="note"><strong>先看這 3 行</strong><p>① 複製下面的提示詞，貼到個人帳號，AI 會整理出一份「交接包」。<br>② 看一次內容，再把交接包貼到公司帳號，就完成了。<br>③ 對話紀錄搬不過來。想保留的話，先申請匯出備份（最多要等 7 天）。</p></div>
     <ol class="steps">
-      <li><b>（建議）先申請匯出完整備份</b><span>在個人帳號：設定 → <span class="path">資料控管</span> → 匯出資料 → 確認匯出。會收到通知（Email 或簡訊）：先是「已開始」，等「已就緒」的通知才有下載按鈕，最多可能要等 7 天，<strong>收到後 24 小時內要下載</strong>。下載到自己的電腦（不要放在共用資料夾），解壓縮後打開 chat.html，確認中文沒有亂碼、找得到重要的對話。重要的圖片、Excel、PDF，回到原對話個別下載。已刪除的對話不會出現在匯出檔裡。</span></li>
-      <li><b>在個人帳號整理記憶</b><span>先到設定 → <span class="path">個人化</span> → 記憶，看看記了哪些。再開一則新對話，貼上下面的提示語，請 ChatGPT 分類整理（這一步能整理出記憶設定裡看不到的偏好）。</span>
-        <div class="prompt">請完整整理你目前記得關於我的所有資訊，分成「工作背景、重要專案、公司人員、回覆偏好、個人生活、敏感資料」六類逐條列出。請把已確認的事實與你的推測分開標示，並註明哪些內容不適合帶到公司帳號。</div>
+      <li><b>在個人帳號貼上提示詞</b><span>用個人帳號開一則新對話（不要用「暫時對話」），貼上下面整段文字後送出。</span>
+        <div class="prompt"><p class="cp" id="memPrompt">請幫我把工作上的記憶，搬到公司的 ChatGPT 帳號。請照下面的步驟做，不用再問我問題。第 1、2 步不用寫出來，只要輸出第 3、4、5 步的結果。
+
+【第 1 步：整理】
+找出你記得關於我的所有資訊，包括已儲存的記憶、從過去對話知道的習慣，以及我的自訂指示。只寫你真的記得的事，不要編造。不確定的，在句尾加上「（推測）」。
+
+【第 2 步：篩選】
+只留下工作需要的內容。下面這些全部拿掉：
+- 私人生活：家庭、健康、理財、興趣、信仰、政治
+- 顧客資料：姓名、電話、地址、Email、生日、會員編號、訂單編號
+- 密碼、鑰匙、帳號、信用卡、銀行資料
+- 薪資、人件費、考核、人事評價
+- 同事的姓名：改寫成職稱或角色，例如「主管」「設計窗口」。不要請我補上姓名
+
+【第 3 步：告訴我拿掉了什麼】
+只寫類別和件數，例如「家庭 3 件」。不要寫出內容。
+
+【第 4 步：做出交接包】
+把留下的內容放進一個程式碼區塊，方便我一次複製。總長度在 1,500 字以內，一條只寫一件事，而且單獨看也要看得懂，例如寫「春季活動專案預計 3 月上線」，不要只寫「3 月上線」。沒有內容的項目寫「無」。第一行和 4 個標題請照抄，格式如下：
+
+請把下面每一條都存進你的記憶，以後回答我的時候使用。存好後，逐條列出你記住的內容；沒有存成功的，請直接告訴我。
+■ 我的工作
+- 
+■ 正在進行的專案
+- 
+■ 常用的做法和格式
+- 
+■ 我希望你怎麼回答
+- 
+
+【第 5 步：提醒我】
+最後只寫一句：「請先看一次交接包，刪掉不該帶的內容，再貼到公司帳號。」</p></div>
+        <button type="button" class="cpbtn" data-copy="memPrompt">複製提示詞</button>
       </li>
-      <li><b>做一份「工作版交接包」</b><span>只留「工作背景、重要專案、回覆偏好」，存到自己的 OneDrive。私人、敏感的內容和顧客資訊不要帶過來；密碼、權杖、金融帳號直接刪掉，不要複製到任何地方。</span></li>
-      <li><b>複製自訂指示和清單</b><span>設定 → <span class="path">個人化</span> → 自訂指示，把每一欄的文字複製下來。也記下常用的 Projects、自建 GPTs 的名稱、用途、指示和上傳的檔案。</span></li>
-      <li><b>登入，切到公司工作區</b><span>在開通說明會當天，照上面的步驟一起做。後面的步驟在登入之後做，1/29 前完成。</span></li>
-      <li><b>把記憶放進公司帳號（2 種方法）</b><span>先確認設定 → <span class="path">個人化</span> → 記憶是開啟的。<br><strong>方法一（推薦）</strong>：在對話裡一條一條說「請記住：〇〇」，再到 設定 → 個人化 → 記憶 確認有記下來，之後也能刪改。<br><strong>方法二（快速）</strong>：把整份交接包貼進對話，最後加一句「請記住以上內容」。比較快，但不一定每條都會留下。<br>重要的用方法一，其他用方法二補充。</span></li>
-      <li><b>重建設定</b><span>貼上自訂指示，依主題重建常用的 Projects 和 GPTs，重新上傳需要的檔案。</span></li>
-      <li><b>用一件自己的工作試試看</b><span>確認回答的風格、理解程度符合你的習慣。</span></li>
+      <li><b>看一次交接包，存到自己的 OneDrive</b><span>AI 可能漏刪，所以這一步要自己看。<strong>有沒有顧客資料、密碼、私人的事、同事姓名？</strong>有就刪掉。內容寫錯的也改好，再存起來。</span></li>
+      <li><b>登入公司帳號</b><span>在開通說明會當天，照上面的步驟一起做。後面的步驟在登入之後做，1/29 前完成。</span></li>
+      <li><b>把交接包貼到公司帳號</b><span>先到 設定 → <span class="path">個人化</span> → 記憶，確認記憶是開啟的。再開一則新對話，整份貼上後送出。交接包第一行已經寫好「請存進記憶」，不用另外打字。</span></li>
+      <li><b>確認有沒有記住</b><span>在公司帳號<strong>另開一則新對話</strong>，貼上這一句：</span>
+        <div class="prompt"><p class="cp" id="memCheck">你記得我哪些工作上的事？請逐條列出。</p></div>
+        <button type="button" class="cpbtn" data-copy="memCheck">複製這一句</button>
+        <span style="display:block;margin-top:10px">有漏掉的，把那幾條再貼一次。還是記不住，就把交接包的內容貼到 設定 → <span class="path">個人化</span> → 自訂指示。</span></li>
+      <li><b>（有用 Projects 或 GPTs 的人）重建常用的</b><span>從個人帳號複製指示，檔案重新上傳。只搬工作上還在用的，上傳前先拿掉顧客資料。</span></li>
+      <li><b>（想保留舊對話的人）先申請匯出備份</b><span>在個人帳號：設定 → <span class="path">資料控管</span> → 匯出資料 → 確認匯出。會收到通知（Email 或簡訊）：先是「已開始」，等「已就緒」的通知才有下載按鈕，最多可能要等 7 天，<strong>收到後 24 小時內要下載</strong>。下載到自己的電腦（不要放在共用資料夾），解壓縮後打開 chat.html，確認中文沒有亂碼、找得到重要的對話。重要的圖片、Excel、PDF，回到原對話個別下載。已刪除的對話不會出現在匯出檔裡。</span></li>
     </ol>
+    <div class="info"><p><strong>AI 整理不到的內容：</strong>用「暫時對話」聊的、設成只用專案記憶的專案、記憶關閉時聊的，都不在記憶裡。需要的話，自己補進交接包。</p></div>
     <div class="info"><p><strong>舊對話可以參考，但搬不過來。</strong>匯出檔裡的 conversations.json 可以上傳到公司帳號的新對話當參考資料，但只在那一則對話有效，不會變回聊天紀錄，也不會轉移記憶或 GPTs。<strong>上傳 conversations.json 之前，先確認內容、只切出工作的部分</strong>，不要整份上傳。</p></div>
     <div class="info"><p><strong>個人帳號怎麼辦？</strong>可以保留，私人的事繼續用。<strong>工作的事，之後就用公司帳號。</strong>連上公司帳號後，個人帳號請在 1/29 前三選一：<strong>解約</strong>／<strong>自費續用</strong>（私人用）／<strong>改用免費版</strong>。要解約的話，依當初付款的地方：網頁訂閱是設定 → 帳單（Billing）→ 取消方案 → 取消；iPhone 是手機的設定 → 點自己的名字 → 訂閱項目 → ChatGPT → 取消訂閱；Android 是 Play 商店 → 訂閱 → ChatGPT → 取消訂閱。至少在扣款日的 24 小時前取消。<strong>不要刪除帳號</strong>：取消後會變成免費版，舊對話還在、可以搜尋；刪除帳號會永久失去所有內容。</p></div>
   </div>
@@ -738,7 +771,7 @@ a{color:var(--accent)}
         <thead><tr><th style="width:170px">項目</th><th style="width:230px">路線 A（合併）</th><th>路線 B（Gmail 帳號，手動）</th></tr></thead>
         <tbody>
           <tr><td>對話紀錄</td><td>✅ 自動搬過來（很舊或很長的可能搬不過來）</td><td>✕ 搬不過來；匯出檔保存，需要時上傳當參考</td></tr>
-          <tr><td>記憶</td><td>✅ 跨對話的記憶自動搬過來</td><td>△ 用提示語整理後，自己放進去</td></tr>
+          <tr><td>記憶</td><td>✅ 跨對話的記憶自動搬過來</td><td>△ 用提示詞整理成交接包，再貼過去</td></tr>
           <tr><td>自訂指示</td><td>✅ 自動搬過來</td><td>△ 複製文字，自己貼上</td></tr>
           <tr><td>自己建的 Projects</td><td>✅ 連同設定和檔案</td><td>△ 自己重建</td></tr>
           <tr><td>自己建的 GPTs</td><td>✅ 搬過來，預設是私人</td><td>△ 保存指示和檔案，自己重建</td></tr>
@@ -977,7 +1010,7 @@ a{color:var(--accent)}
       </div>
       <div class="card">
         <h3>申請內容（可以複製）</h3>
-        <div class="prompt"><p id="applyText">【ChatGPT Business 點數申請】
+        <div class="prompt"><p class="cp" id="applyText">【ChatGPT Business 點數申請】
 姓名／組別：
 用完的額度：每 5 小時／每週
 畫面上的恢復時間：
@@ -985,7 +1018,7 @@ a{color:var(--accent)}
 正在做的工作：
 是否用過重置：用過／沒有可用的重置
 希望什麼時候前可以用：</p></div>
-        <button type="button" id="copyApply">複製申請內容</button>
+        <button type="button" class="cpbtn" data-copy="applyText">複製申請內容</button>
         <p class="muted" style="margin-top:10px">不要寫顧客資料，也不要寫密碼或鑰匙。</p>
       </div>
     </div>
@@ -1009,7 +1042,7 @@ a{color:var(--accent)}
       <a href="https://help.openai.com/en/articles/20001354">選擇模型</a>・
       <a href="https://help.openai.com/en/articles/20001498">重置的用法</a>
     </p>
-    <p class="ver">第 27 版・2026/12/20</p>
+    <p class="ver">第 28 版・2026/12/22</p>
   </div>
 </footer>
 
@@ -1038,20 +1071,20 @@ a{color:var(--accent)}
   var h=location.hash.replace('#','');
   if(document.getElementById(h)&&document.getElementById(h).getAttribute('role')==='tabpanel')show(h);
 
-  // 額度用完時：頁內連結、複製申請內容
+  // 額度用完時：頁內連結；複製按鈕
   document.querySelectorAll('[data-quota]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();document.getElementById('t-quota').click();});});
-  document.getElementById('copyApply').addEventListener('click',function(){
-    var b=this,el=document.getElementById('applyText');
-    function ok(m){b.textContent=m;setTimeout(function(){b.textContent='複製申請內容';},1800);}
+  document.querySelectorAll('.cpbtn').forEach(function(btn){var label=btn.textContent;btn.addEventListener('click',function(){
+    var b=this,el=document.getElementById(b.dataset.copy);
+    function ok(m){b.textContent=m;setTimeout(function(){b.textContent=label;},1800);}
     (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(el.textContent):Promise.reject()).then(function(){ok('已複製');},function(){var r=document.createRange();r.selectNodeContents(el);var g=getSelection();g.removeAllRanges();g.addRange(r);ok('已選取，請按 Ctrl+C');});
-  });
+  });});
 
   // route chooser
   var state={};
   var routes={
     no:{id:'routeC',t:'路線 C：直接開始',d:'保存 12/28 的開通信，說明會當天用公司信箱登入就可以開始。'},
     company:{id:'routeA',t:'路線 A：合併進公司工作區（建議）',d:'對話、記憶、Projects 可以一鍵搬過來。合併前先刪掉私人和含顧客資訊的對話。'},
-    personal:{id:'routeB',t:'路線 B：整理記憶後帶過來',d:'個人帳號和公司帳號是兩個帳號，把工作上的記憶整理好再放進公司帳號。'},
+    personal:{id:'routeB',t:'路線 B：整理記憶後帶過來',d:'個人帳號和公司帳號是兩個帳號，用一段提示詞整理工作上的記憶，再貼到公司帳號。'},
     changed:{id:'routeD',t:'路線 D：先交給我們處理',d:'改過信箱的帳號加入時可能卡住。請在 12/21 前找經營戰略組，先幫你處理。'}
   };
   var res=document.getElementById('result'), q2=document.getElementById('q2');
