@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>8CA 說明會｜點亮你的家</title>
+<style>
+:root{--c:#6FD3F7;--g:#FFE08A;--gr:#5BE3A8;--pk:#FF9AA8;--mu:#A9BBD6;--ink:#F1F6FF;--line:rgba(140,190,240,.26);
+--font:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#02050d;overflow:hidden}
+body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:linear-gradient(180deg,#040a1a 0%,#0a1a38 48%,#16305a 100%)}
+#dawn{position:absolute;inset:0;opacity:0;transition:opacity 2.6s;background:linear-gradient(180deg,#0b1636 0%,#2a2a63 42%,#8b4a74 72%,#e98a5e 94%,#ffc874 100%)}
+#stage.day #dawn{opacity:1}
+canvas{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none}
+/* 城市 */
+#city{position:absolute;left:0;bottom:0;width:1920px;height:560px;transition:transform 1.3s var(--ease),opacity 1s;transform-origin:50% 100%}
+#city{overflow:visible}
+#stage[data-view=low] #city{transform:scale(.7)}
+#stage[data-view=mid] #city{transform:scale(.74)}
+#stage[data-view=hide] #city{transform:scale(.44)}
+.far{fill:#0c1d3d}.near{fill:#0a1630}
+.w{fill:#1a2d55;transition:fill .8s}
+.w.on{fill:#ffd977}
+.bd path,.bd rect,.bd polygon,.bd circle,.bd ellipse{transition:fill .9s,stroke .9s}
+.bd .b{fill:#14284f;stroke:#345a92;stroke-width:3}
+.bd .d{fill:#0b1833}.bd .l{fill:#23406f}
+.bd .halo{fill:url(#halo);opacity:0;transition:opacity 1.2s}
+.bd.on .b{fill:#26508c;stroke:#ffe6a3}.bd.on .d,.bd.on .l{fill:#ffe08a}.bd.on .halo{opacity:1}
+.bd.now .b{stroke:#6FD3F7;animation:nowp 1.6s ease-in-out infinite}
+@keyframes nowp{50%{stroke-width:7}}
+.bd text{font:700 25px var(--font);fill:#8ea6cb;text-anchor:middle;transition:fill .9s}
+.bd.on text{fill:#fff3cf}.bd.now text{fill:#6FD3F7}
+#beam{opacity:0;transition:opacity 1.4s;transform-origin:960px 60px;animation:beam 9s ease-in-out infinite alternate}
+#city.b3 #beam{opacity:.75}
+@keyframes beam{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+/* 共用 */
+.hud{position:absolute;left:72px;right:72px;top:34px;display:flex;justify-content:space-between;align-items:center;z-index:6;font-size:24px;color:var(--mu)}
+.hud b{color:var(--c);letter-spacing:.06em}
+#lamps{display:flex;gap:14px;align-items:center}
+#lamps i{width:20px;height:20px;border-radius:50%;background:#1d325c;border:2px solid #45659b;transition:.7s}
+#lamps i.on{background:var(--g);border-color:#fff2c4;box-shadow:0 0 18px var(--g)}
+.s{position:absolute;inset:96px 96px 0;z-index:5;display:none}
+.s.on{display:block}
+.s.on>*:not([data-s]):not(.note){animation:up .8s var(--ease) both}
+.s.on>*:nth-child(2){animation-delay:.12s!important}.s.on>*:nth-child(3){animation-delay:.24s!important}.s.on>*:nth-child(4){animation-delay:.36s!important}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+[data-s]{transition:opacity .6s var(--ease),transform .6s var(--ease)}
+[data-s]:not(.is-on){opacity:0;transform:translateY(26px);pointer-events:none}
+.k{font-size:28px;font-weight:700;color:var(--c);letter-spacing:.05em}
+h1{font-size:132px;line-height:1.16;font-weight:900;text-shadow:0 4px 40px #040a1a}
+h2{font-size:68px;line-height:1.25;font-weight:900;margin-top:8px;text-shadow:0 2px 30px #040a1a}
+.y{color:var(--g)}.c{color:var(--c)}.gr{color:var(--gr)}.pk{color:var(--pk)}
+.sub{font-size:34px;line-height:1.55;color:#cbd8ee;margin-top:14px}
+.p{background:rgba(9,23,50,.86);border:2px solid var(--line);border-radius:26px;padding:32px 38px}
+.note{display:none!important}
+.g{display:none}
+#stage[data-g=brand] .g-brand,#stage[data-g=fin] .g-fin,#stage[data-g=digi] .g-digi,#stage[data-g=chan] .g-chan,#stage[data-g=prod] .g-prod,#stage[data-g=stage] .g-stage,#stage[data-g=cx] .g-cx,#stage[data-g=all] .g-all{display:inline}
+/* 封面 */
+.cov{text-align:center;padding-top:44px}
+.cov .who{display:inline-block;font-size:36px;font-weight:700;color:var(--g);border:2px solid rgba(255,224,138,.5);border-radius:99px;padding:8px 36px;margin-bottom:22px;background:rgba(9,23,50,.7)}
+#pick{position:absolute;left:0;right:0;bottom:36px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;z-index:7}
+#pick button,.nav button,.cnt button{font:600 22px var(--font);color:#d6e3f8;background:rgba(6,14,32,.88);border:1px solid rgba(140,190,240,.4);border-radius:99px;padding:10px 22px;cursor:pointer}
+#pick button.on{background:var(--g);color:#1b2238;border-color:var(--g)}
+#pick.off{display:none}
+#pick{transition:opacity .5s}#stage:not([data-g=all]) #pick{opacity:0}#stage #pick:hover,#stage #pick:focus-within{opacity:1}
+/* 對話示範 */
+.chat{margin-top:30px;width:1230px}
+.bub{font-size:38px;line-height:1.5;font-weight:700;background:#1d4f86;border-radius:26px 26px 6px 26px;padding:26px 34px;min-height:112px}
+.cur{display:inline-block;width:4px;height:1em;background:var(--g);vertical-align:-.12em;animation:bl .7s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.acts{display:flex;gap:18px;margin-top:22px}
+.act{flex:1;font-size:29px;font-weight:700;text-align:center;padding:22px 12px;border-radius:20px;background:rgba(9,23,50,.9);border:2px solid var(--line)}
+.act.is-on{border-color:var(--gr)}
+.ba{position:absolute;right:0;top:182px;width:440px;display:grid;gap:24px}
+.ba .p{padding:28px 32px}.ba small{font-size:26px;color:var(--mu);font-weight:700}.ba div div{font-size:34px;font-weight:900;line-height:1.45;margin-top:6px}
+.demo{font-size:24px;color:var(--mu);margin-top:18px}
+/* 五盞燈 */
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:44px}
+.five .p{text-align:center;padding:30px 14px}
+.five em{font:900 64px/1 Arial;color:var(--g);font-style:normal;display:block}
+.five b{display:block;font-size:34px;margin-top:16px;line-height:1.35}.five span{display:block;font-size:26px;color:#c3d2ea;margin-top:10px;line-height:1.4}
+/* 步驟 */
+.st{display:grid;grid-template-columns:1fr 540px;gap:40px;margin-top:32px}
+.st ol{list-style:none;display:grid;gap:18px}
+.st li{display:flex;gap:26px;align-items:center;font-size:37px;line-height:1.42;font-weight:700;padding:22px 32px;background:rgba(9,23,50,.88);border:2px solid var(--line);border-radius:22px}
+.st li>i{flex:none;width:56px;height:56px;border-radius:50%;background:var(--c);color:#07142c;font:900 32px/56px Arial;text-align:center}
+.side{display:grid;gap:20px;align-content:start}
+.side .p{padding:26px 32px;font-size:31px;line-height:1.5}
+.side small{display:block;font-size:25px;font-weight:700;margin-bottom:4px}
+.ok{border-color:rgba(91,227,168,.6)}.warn{border-color:rgba(255,154,168,.6)}
+.mcp{display:grid;grid-template-columns:1fr 560px;gap:40px;margin-top:22px}
+.dlg{background:#f7f8fb;color:#1c2333;border-radius:28px;padding:26px 40px 30px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.dlg h3{font-size:36px}.dlg label{display:block;font-size:25px;font-weight:700;margin:14px 0 6px}.dlg u{text-decoration:none;background:#dbe7ff;border-radius:10px;padding:2px 12px}.dlg s{color:#8a93a6}
+.fd{border:3px solid #2f6fe0;border-radius:16px;background:#fff;font-size:33px;font-weight:700;padding:12px 22px;display:flex;gap:18px;align-items:center}
+.dlg b{flex:none;display:inline-block;width:44px;height:44px;border-radius:50%;background:#2f6fe0;color:#fff;font:900 26px/44px Arial;text-align:center}
+.ck{margin-top:18px}.go{margin:18px 0 0 auto;width:420px;background:#1c2333;color:#fff;border-radius:18px;font-size:32px;font-weight:700;padding:14px 22px}
+.big{position:absolute;right:0;top:-8px;font:900 150px/1 Arial;color:rgba(111,211,247,.2)}
+#timer{position:absolute;right:72px;top:92px;z-index:8;font:900 64px/1 Arial;color:var(--g);background:rgba(6,14,32,.92);border:2px solid var(--g);border-radius:20px;padding:16px 28px;display:none}
+#timer.on{display:block}#timer.end{color:var(--gr);border-color:var(--gr)}
+/* 翻牌 */
+.quiz{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:30px}
+.card{height:264px;perspective:1400px;cursor:pointer}
+.card>div{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s var(--ease)}
+.card.open>div{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:24px;padding:28px 32px;display:flex;flex-direction:column;justify-content:center;border:2px solid var(--line);background:#0c2045}
+.face p{font-size:35px;font-weight:700;line-height:1.45}
+.back{transform:rotateY(180deg)}
+.back b{font-size:50px;line-height:1.2}.back p{font-size:31px;margin-top:8px}
+.no{background:#4a1f33;border-color:var(--pk)}.no b{color:#ffb3bd}
+.yes{background:#0f4a3b;border-color:var(--gr)}.yes b{color:#8df0c4}
+.ans{background:#123f66;border-color:var(--c)}.ans p{font-size:32px;margin:0}
+.bar code{font:700 34px Consolas,monospace;color:var(--g)}
+.say{background:#4b3c12;border-color:var(--g)}.say b{color:var(--g)}
+/* 家 */
+#homes{display:flex;gap:34px;justify-content:center;margin-top:36px;flex-wrap:wrap}
+.home{width:190px;height:190px;cursor:pointer;background:none;border:0;padding:0}
+.home svg{width:100%;height:100%;overflow:visible}
+.home .hb{fill:#14284f;stroke:#456ba8;stroke-width:4;transition:.7s}.home .hw{fill:#0b1833;transition:.7s}
+.home.on .hb{fill:#8a5a2c;stroke:#ffe6a3}.home.on .hw{fill:#ffe9a8}
+.home.on svg{filter:drop-shadow(0 0 26px rgba(255,214,110,.85));animation:pop .7s var(--ease)}
+@keyframes pop{0%{transform:scale(.8)}55%{transform:scale(1.14)}}
+.cnt{display:flex;gap:16px;align-items:center;justify-content:center;font-size:34px;font-weight:900;margin-top:16px}
+/* 提問 */
+.ask{display:grid;gap:22px;margin-top:32px}
+.ask .p{display:grid;grid-template-columns:210px 1fr 150px;gap:26px;align-items:center;padding:26px 34px}
+.ask small{font-size:27px;font-weight:700;color:var(--c)}.ask p{font-size:36px;font-weight:700;line-height:1.45}
+.ask button{font:700 26px var(--font);background:var(--g);color:#1b2238;border:0;border-radius:16px;padding:16px 0;cursor:pointer}
+/* 兩欄 */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:30px}
+.two h3{font-size:40px;line-height:1.35}.two p{font-size:32px;line-height:1.55;margin-top:12px;color:#dbe6f8}
+.bar{margin-top:26px;font-size:33px;line-height:1.5;font-weight:700;text-align:center;padding:22px}
+a{color:var(--c)}
+/* 路線 */
+.road{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:60px}
+.road:before{content:"";position:absolute;left:4%;right:4%;top:17px;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--g),var(--c))}
+.road>div{position:relative;padding-top:58px}
+.road>div:before{content:"";position:absolute;left:50%;top:0;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--g);box-shadow:0 0 24px var(--g);z-index:1}
+.road .p{height:100%;padding:26px 24px;text-align:center}
+.road em{font:900 44px/1.15 Arial,var(--font);font-style:normal;color:var(--g);display:block}
+.road b{display:block;font-size:33px;line-height:1.4;margin-top:12px}.road span.t{display:block;font-size:27px;line-height:1.45;color:#cbd8ee;margin-top:10px}
+.fin{text-align:center;padding-top:20px}
+.fin h1{font-size:104px}
+.do3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:38px;text-align:left}
+.do3 .p{font-size:33px;line-height:1.5;font-weight:700}.do3 em{font:900 54px/1 Arial;font-style:normal;color:var(--g);display:block;margin-bottom:10px}
+.nav{position:fixed;left:14px;bottom:12px;z-index:30;display:flex;gap:8px;opacity:0;transition:opacity .3s}
+.mv .nav{opacity:.95}
+.nav:hover,.nav:focus-within{opacity:1}
+.nav button{font-size:14px;padding:7px 14px}
+button:focus-visible,.card:focus-visible{outline:4px solid var(--c);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+.nav{opacity:1!important;left:14vw;bottom:auto;top:max(10px,1.6vw)}
+html,body{width:100%;position:fixed;inset:0}
+@media (max-height:500px){.nav{top:auto;bottom:6px;left:8px}.nav button{font-size:12px;padding:5px 10px}}
+@media (orientation:portrait) and (max-width:700px){.nav{left:10px;top:14px}body:after{content:"手機請轉成橫向看，字會比較大";position:fixed;left:0;right:0;bottom:60px;text-align:center;color:#cbd8ee;font-size:15px}}
+</style>
+</head>
+<body>
+<div id="stage" data-g="all" data-view="full">
+<div id="dawn"></div>
+<canvas id="fx" width="1920" height="1080"></canvas>
+<svg id="city" viewBox="0 0 1920 560" aria-hidden="true" data-noedit>
+<defs>
+<radialGradient id="halo"><stop offset="0" stop-color="#ffd977" stop-opacity=".6"/><stop offset="1" stop-color="#ffd977" stop-opacity="0"/></radialGradient>
+<linearGradient id="bm" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".8"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient>
+</defs>
+<g id="fill"></g>
+<polygon id="beam" points="952,60 968,60 1090,-620 830,-620" fill="url(#bm)"/>
+<rect x="-1300" y="500" width="4520" height="62" fill="#071126"/>
+<g class="bd" data-b="1"><ellipse class="halo" cx="230" cy="400" rx="230" ry="210"/><path class="b" d="M110 500V330h50v-34h28v34h84v-34h28v34h50v170z"/><path class="d" d="M190 500v-78a40 40 0 0 1 80 0v78z"/><rect class="l" x="132" y="360" width="26" height="40"/><rect class="l" x="302" y="360" width="26" height="40"/><text x="230" y="540">公司的 AI</text></g>
+<g class="bd" data-b="2"><ellipse class="halo" cx="590" cy="380" rx="260" ry="230"/><path class="b" d="M450 500V380h280v120z"/><polygon class="b" points="430,380 590,300 750,380"/><path class="b" d="M545 318v-24a45 45 0 0 1 90 0v24z"/><path class="b" d="M588 250v-44h4v44z"/><rect class="l" x="478" y="400" width="22" height="100"/><rect class="l" x="528" y="400" width="22" height="100"/><rect class="d" x="570" y="420" width="40" height="80"/><rect class="l" x="630" y="400" width="22" height="100"/><rect class="l" x="680" y="400" width="22" height="100"/><text x="590" y="540">市政廳</text></g>
+<g class="bd" data-b="3"><ellipse class="halo" cx="960" cy="290" rx="300" ry="310"/><path class="b" d="M885 500l28-350h94l28 350z"/><path class="b" d="M900 150h120l-26-46h-68z"/><circle class="l" cx="960" cy="78" r="26"/><rect class="l" x="930" y="180" width="60" height="22"/><rect class="l" x="927" y="236" width="66" height="22"/><rect class="l" x="923" y="292" width="74" height="22"/><rect class="l" x="919" y="348" width="82" height="22"/><path class="d" d="M932 500v-68a28 28 0 0 1 56 0v68z"/><text x="960" y="540">AI 之塔</text></g>
+<g class="bd" data-b="4"><ellipse class="halo" cx="1330" cy="390" rx="260" ry="220"/><path class="b" d="M1200 500V350h260v150z"/><path class="b" d="M1185 350q72-62 145-14 73-48 145 14z"/><rect class="l" x="1226" y="378" width="20" height="92"/><rect class="l" x="1254" y="390" width="20" height="80"/><rect class="l" x="1282" y="374" width="20" height="96"/><rect class="d" x="1312" y="420" width="38" height="80"/><rect class="l" x="1362" y="384" width="20" height="86"/><rect class="l" x="1390" y="374" width="20" height="96"/><rect class="l" x="1418" y="392" width="20" height="78"/><text x="1330" y="540">Confluence</text></g>
+<g class="bd" data-b="5"><ellipse class="halo" cx="1690" cy="400" rx="240" ry="210"/><path class="b" d="M1610 500V395h160v105z"/><polygon class="b" points="1588,398 1690,308 1792,398"/><rect class="b" x="1738" y="318" width="24" height="46"/><rect class="l" x="1632" y="420" width="42" height="38"/><path class="d" d="M1706 500v-72h40v72z"/><text x="1690" y="540">你的家</text></g>
+</svg>
+<div class="hud" data-noedit><b>8CA 說明會</b><span id="lamps"><i></i><i></i><i></i><i></i><i></i></span><span id="pg"></span></div>
+<div id="timer" data-noedit></div>
+
+<section class="s cov" data-t="封面" data-v="mid">
+<div><span class="who"><span class="g g-all">各組說明會　1/6〜1/8</span><span class="g g-brand">品牌授權策略組</span><span class="g g-fin">財務處・資訊事業處</span><span class="g g-digi">數位行銷組</span><span class="g g-chan">通路整合組</span><span class="g g-prod">學習商品開發組</span><span class="g g-stage">表演活動組・總管理處</span><span class="g g-cx">CX計劃處</span></span></div>
+<h1>30 分鐘，<br><span class="y">點亮你的家</span></h1>
+<p class="sub">把公司的 AI，連上公司的數據和知識。<br>經營戰略組　王詩雅</p>
+</section>
+
+<section class="s" data-t="問一句就好" data-v="low">
+<div class="k">為什麼要做這件事</div>
+<h2>以後，這樣問就好</h2>
+<div class="chat">
+<div class="bub" data-type><span class="g g-all">我們公司有哪些事業？請各用一句話說明。</span><span class="g g-brand">找出和這個新周邊最像的 3 個既有商品，用過去 6 個月的銷售，推估要訂多少。</span><span class="g g-fin">列出這個月每天的銷貨金額，標出和平常差很多的日子，再找出可能的活動背景。</span><span class="g g-digi">雙十一的合購組合賣了幾組？和去年同一檔比較。</span><span class="g g-chan">Mirafeel 每個月、每個管道的新客和舊客比例，做成一張表。</span><span class="g g-prod">把學習套組近 12 個月的銷售和庫存排成一張表，標出賣得慢、庫存多的套組。</span><span class="g g-stage">把最近 3 檔舞台劇，各場地的票房和現場商品客單價排在一起。</span><span class="g g-cx">收到 LC8T 月齡推播的家庭，哪一種反應之後最常成交？</span></div>
+<div class="acts"><div class="act" data-s="1">📊 查 8TDB 的數據</div><div class="act" data-s="2">📚 讀 Confluence 的說明</div><div class="act" data-s="3">📝 整理好給你</div></div>
+<div class="demo">這是示意畫面。查得到的範圍，依每個人的權限而定。</div>
+</div>
+<div class="ba"><div class="p" data-s="4"><small>以前</small><div>打開好幾個檔案，<br>自己找、自己整理</div></div><div class="p ok" data-s="4"><small class="gr">以後</small><div>問一句，<br><span class="y">你來確認和決定</span></div></div></div>
+</section>
+
+<section class="s" data-t="今天只做一件事" data-v="low">
+<div class="k">今天的 30 分鐘</div>
+<h2>5 步，<span class="y">一步亮一盞燈</span></h2>
+<div class="five">
+<div class="p" data-s="1"><em>1</em><b>加入<br>公司的 AI</b><span>邀請信、認證、改姓名</span></div>
+<div class="p" data-s="2"><em>2</em><b>到市政廳<br>按同意</b><span>8CA 入口網站</span></div>
+<div class="p" data-s="3"><em>3</em><b>複製金鑰<br>連上 8TDB</b><span>公司的數據</span></div>
+<div class="p" data-s="4"><em>4</em><b>連上<br>Confluence</b><span>公司的知識</span></div>
+<div class="p" data-s="5"><em>5</em><b>確認連線<br>家亮燈</b><span>今天的終點</span></div>
+</div>
+<p class="sub" data-s="6">AI 的詳細用法，之後的培訓會教。今天先連上就好。</p>
+</section>
+
+<section class="s" data-t="1 加入公司的 AI" data-v="low" data-lit="1" data-min="5">
+<div class="big">1</div>
+<div class="k">第 1 步</div>
+<h2>加入<span class="c">公司的 AI</span></h2>
+<div class="st"><ol>
+<li><i>1</i><div><span class="g g-all g-brand g-digi g-chan g-prod g-stage">Outlook 找 12/28 的 OpenAI 邀請信，<span class="y">接受邀請</span></span><span class="g g-fin">Outlook 找 12/28 的邀請信，<span class="y">接受邀請</span></span><span class="g g-cx">還沒加入的人：找 OpenAI 邀請信，<span class="y">接受邀請</span></span></div></li>
+<li><i>2</i><div>收<span class="y">認證信</span>，完成認證，用公司信箱登入</div></li>
+<li><i>3</i><div>姓名改成<span class="y">繁體中文全名</span>（例：王詩雅）</div></li>
+</ol><div class="side"><div class="p ok"><small class="gr">做完的樣子</small>看得到公司的工作區，姓名是中文全名</div><div class="p warn"><small class="pk">找不到信？</small>先看垃圾郵件，還是沒有就告訴我</div></div></div>
+<div data-s="1"></div>
+</section>
+
+<section class="s" data-t="2 市政廳按同意" data-v="low" data-lit="2" data-min="3">
+<div class="big">2</div>
+<div class="k">第 2 步</div>
+<h2>進 8CA，到<span class="c">市政廳</span>按同意</h2>
+<div class="st"><ol>
+<li><i>1</i><div>打開我剛寄的信，點<span class="y">入口網站連結</span></div></li>
+<li><i>2</i><div>輸入公司信箱，到 Outlook 收<span class="y">驗證碼</span></div></li>
+<li><i>3</i><div>進市政廳，把規範<span class="y">讀到最後</span>，按「我同意」</div></li>
+</ol><div class="side"><div class="p ok"><small class="gr">連結在哪裡？</small>在「入口網站連結與登入方式」這封信裡</div><div class="p warn"><small class="pk">按鈕按不下去？</small>要先把全文捲到最後，才能勾選</div></div></div>
+<div data-s="1"></div>
+</section>
+
+<section class="s" data-t="這樣可以嗎？" data-v="hide">
+<div class="k">剛剛同意的內容，用 6 張卡確認</div>
+<h2>這樣，<span class="y">可以嗎？</span></h2>
+<div class="quiz">
+<div class="card" role="button" tabindex="0"><div><div class="face"><p>把有姓名、電話的顧客名單，貼給公司的 AI 分析</p></div><div class="face back no"><b>✕ 不可以</b><p>姓名、電話、地址，公司的 AI 也不能放</p></div></div></div>
+<div class="card" role="button" tabindex="0"><div><div class="face"><p>請公司的 AI 整理會議紀錄</p></div><div class="face back yes"><b>○ 可以</b><p>工作用公司帳號。先拿掉個人資料</p></div></div></div>
+<div class="card" role="button" tabindex="0"><div><div class="face"><p>把 8TDB 查到的數據，貼到自己的個人 AI</p></div><div class="face back no"><b>✕ 不可以</b><p>公司的數據，只在公司的 AI 裡用</p></div></div></div>
+<div class="card" role="button" tabindex="0"><div><div class="face"><p>同事還沒有鑰匙，先借他用我的</p></div><div class="face back no"><b>✕ 不可以</b><p>鑰匙一人一把，不借人、不貼到聊天室</p></div></div></div>
+<div class="card" role="button" tabindex="0"><div><div class="face"><p>AI 給的數字，直接放進報告</p></div><div class="face back no"><b>✕ 先確認</b><p>AI 也會說錯，自己看過再用</p></div></div></div>
+<div class="card" role="button" tabindex="0"><div><div class="face"><p>不小心放錯資料了，怎麼辦？</p></div><div class="face back say"><b>📣 立刻說</b><p>馬上告訴我。主動告知，不追究</p></div></div></div>
+</div>
+</section>
+
+<section class="s" data-t="3 複製金鑰" data-v="low" data-min="3">
+<div class="big">3</div>
+<div class="k">第 3 步　之 1</div>
+<h2>到 <span class="c">AI 之塔</span>複製金鑰</h2>
+<div class="st"><ol>
+<li><i>1</i><div>進 AI 之塔，按「<span class="y">領取我的鑰匙</span>」</div></li>
+<li><i>2</i><div>按「<span class="y">複製</span>」。這個畫面先不要關</div></li>
+<li><i>3</i><div>回到 ChatGPT，打開：<br><span class="y">設定 → 外掛程式 → 新增 MCP 伺服器</span></div></li>
+</ol><div class="side"><div class="p"><small class="c">已經有鑰匙的人</small><span id="oldkey">貼上<b class="y">自己原本的位址</b>。不領新的，也<b class="pk">不要按「申請重發」</b></span></div><div class="p warn"><small class="pk">金鑰只給自己用</small>不貼到對話、聊天室和文件</div></div></div>
+</section>
+
+<section class="s" data-t="3 新增 MCP 伺服器" data-v="hide" data-lit="3" data-min="5">
+<div class="big">3</div>
+<div class="k">第 3 步　之 2</div>
+<h2>照著填，<span class="y">連上 8TDB</span></h2>
+<div class="mcp">
+<div class="dlg"><h3>新增自訂 MCP 伺服器</h3>
+<label>名稱</label><div class="fd" data-s="1"><b>1</b><span>8TDB</span></div>
+<label>連線　<u>伺服器 URL</u>　<s>通道</s></label><div class="fd" data-s="2"><b>2</b><span>貼上剛才複製的金鑰</span></div>
+<label>身分驗證</label><div class="fd" data-s="3"><b>3</b><span>無需身分驗證</span></div>
+<div class="fd ck" data-s="4"><b>4</b><span>☑ 我已瞭解並希望繼續</span></div>
+<div class="go" data-s="5"><b>5</b> 建立為外掛程式</div></div>
+<div class="side"><div class="p"><small class="c">第 2 格要注意</small>選「<b class="y">伺服器 URL</b>」，不是「通道」。金鑰整串貼上，前後不要多空格</div><div class="p"><small class="c">出現紅色提醒？</small>這是 ChatGPT 的一般提醒。8TDB 是公司自己的，可以勾選</div><div class="p ok" data-s="6"><small class="gr">建立好之後</small>回到 AI 之塔，按「<b class="y">貼好了</b>」</div></div></div>
+<div data-s="7"></div>
+</section>
+
+<section class="s" data-t="用 Claude 的同仁" data-v="hide" data-only="fin" data-min="5">
+<div class="big">3</div>
+<div class="k">第 3 步　用 Claude 的同仁看這頁</div>
+<h2>在 Claude <span class="y">新增自訂連接器</span></h2>
+<div class="mcp">
+<div class="dlg"><h3>新增自訂連接器</h3>
+<label>打開「連接器」頁：claude.ai/customize/connectors</label><div class="fd" data-s="1"><b>1</b><span>右上角「新增」→「新增自訂連接器」</span></div>
+<label>伺服器 URL</label><div class="fd" data-s="2"><b>2</b><span>貼上剛才複製的金鑰</span></div>
+<div class="go" data-s="3"><b>3</b> 繼續</div>
+<label>下一個畫面</label><div class="fd" data-s="4"><b>4</b><span>名稱填 8TDB，選不用登入，新增</span></div></div>
+<div class="side"><div class="p"><small class="c">先確認在公司的 Team</small>不是的話，先從邀請信加入。帳號選「<b class="y">保留兩個帳戶</b>」</div><div class="p"><small class="c">出現黃色提醒？</small>這是 Claude 的一般提醒。8TDB 是公司自己的，可以繼續</div><div class="p warn"><small>沒有「新增自訂連接器」？</small>請舉手，會後我來處理</div></div></div>
+</section>
+
+<section class="s" data-t="4 連上 Confluence" data-v="low" data-lit="4" data-min="3">
+<div class="big">4</div>
+<div class="k">第 4 步</div>
+<h2>連上 <span class="c">Confluence</span></h2>
+<div class="st"><ol>
+<li><i>1</i><div>在 ChatGPT 的「外掛程式」，找到 <span class="y">Atlassian</span></div></li>
+<li><i>2</i><div>按連接，用<span class="y">公司信箱</span>登入</div></li>
+<li><i>3</i><div>確認「8TDB」和「Atlassian」都開著</div></li>
+</ol><div class="side"><div class="p"><small class="c">為什麼要兩個？</small>8TDB 告訴 AI <b class="y">數字</b><br>Confluence 告訴 AI <b class="y">背景</b></div><div class="p ok"><small class="gr">做完的樣子</small>兩個都顯示已連接</div></div></div>
+<div data-s="1"></div>
+</section>
+
+<section class="s" data-t="5 你的家亮燈" data-v="low" data-lit="5" data-min="5">
+<div class="k">第 5 步</div>
+<h2>確認連線，<span class="y">點亮你的家</span></h2>
+<p class="sub">① 複製 AI 之塔的那段話　② 貼到 <span class="g g-fin">AI</span><span class="g g-all g-brand g-digi g-chan g-prod g-stage g-cx">ChatGPT</span> 的<b class="y">新對話</b>　③ 看到圖後，按「<b class="y">確認連線</b>」</p>
+<div id="homes" data-noedit></div>
+<div class="cnt" data-noedit><button id="hm" aria-label="減少一家">－</button><span id="hc"></span><button id="hp" aria-label="增加一家">＋</button></div>
+</section>
+
+<section class="s" data-t="馬上試問" data-v="low">
+<div class="k">連上了，馬上試</div>
+<h2>貼到 AI，<span class="y">問問看</span></h2>
+<div class="ask">
+<div class="p" data-s="1"><small>先看範圍</small><p>你現在讀得到公司的哪些資料？各更新到哪一天？</p><button>複製</button></div>
+<div class="p" data-s="2"><small>再看知識</small><p>我們公司有哪些事業？請讀事業簡介，各用一句話說明，給剛進公司的同仁看。</p><button>複製</button></div>
+<div class="p ok" data-s="3"><small>自己的工作</small><p><span class="g g-all">請用 8TDB 查：我負責的商品，最近 3 個月賣得怎麼樣？</span><span class="g g-brand">請用 8TDB 查：哪些周邊品類最近 6 個月賣得最好？列出前 5 名。</span><span class="g g-fin">請用 8TDB 查：這個月每天的銷貨金額，標出和平常差很多的日子。</span><span class="g g-digi">請用 8TDB 查：雙十一的合購組合賣了幾組？和去年同一檔比較。</span><span class="g g-chan">請用 8TDB 查：Mirafeel 每個月、每個管道的新客和舊客比例。</span><span class="g g-prod">請用 8TDB 查：學習套組近 12 個月的銷售和庫存，標出賣得慢、庫存多的套組。</span><span class="g g-stage">請用 8TDB 查：最近 3 檔舞台劇，各場地的票房比較。</span><span class="g g-cx">請用 8TDB 查：LC8T 月齡推播，哪一種反應之後最常成交？</span></p><button>複製</button></div>
+</div>
+</section>
+
+<section class="s" data-t="個人 AI 搬家" data-v="hide">
+<div class="k">回去自己做　1/29（五）前</div>
+<h2>個人 Plus：<span class="y">搬好記憶，停止續訂</span></h2>
+<div class="p bar warn" data-s="1"><span class="pk">1/29（含）以後起訂的個人 Plus，公司不再受理費用申請。</span><br>請記得到個人帳號，停止續訂</div>
+<div class="two">
+<div class="p" data-s="2"><h3><span class="c">用公司信箱註冊</span>的個人 Plus</h3><p>可以合併，對話和記憶會搬過來。<br><b class="pk">不能復原</b>，私人的對話要先刪掉。</p></div>
+<div class="p" data-s="3"><h3><span class="c">用 Gmail 等信箱註冊</span>的個人 Plus</h3><p>用提示詞只整理工作的記憶，再貼到公司帳號。<br>對話不會搬過來。</p></div>
+</div>
+<p class="sub" data-s="4">想留舊對話，早一點申請匯出（最多等 7 天，連結 24 小時有效）。<br>步驟看「開始使用・搬家」：<a href="https://wsy200088-ai.github.io/ChatGPT-Business/#start" target="_blank" rel="noopener">wsy200088-ai.github.io/ChatGPT-Business</a><span class="g g-fin">　用 Claude 的同仁：<a href="https://wsy200088-ai.github.io/Claude-Team/" target="_blank" rel="noopener">wsy200088-ai.github.io/Claude-Team</a></span></p>
+</section>
+
+<section class="s" data-t="卡住的時候" data-v="low">
+<div class="k">之後自己用的時候</div>
+<h2>卡住了？<span class="y">先試這 3 招</span></h2>
+<div class="five" style="grid-template-columns:repeat(3,1fr)">
+<div class="p" data-s="1"><em>1</em><b>AI 說沒有這個工具</b><span>到「外掛程式」把 8TDB 中斷，重新連線，再開新的對話</span></div>
+<div class="p" data-s="2"><em>2</em><b>AI 沒有去查 8TDB</b><span>在問題最前面加上「請用 8TDB 查」</span></div>
+<div class="p" data-s="3"><em>3</em><b>有圖，家還是暗的</b><span>檢查貼的，是不是在 AI 之塔複製的金鑰</span></div>
+</div>
+<div class="p bar" data-s="4">還是不行，到入口網站的<span class="y">服務台</span>，或直接找我。先不要按「申請重發」</div>
+</section>
+
+<section class="s" data-t="你的下一步" data-v="low">
+<div class="k">從今天到 1 月底</div>
+<h2>接下來，<span class="y">你會這樣走</span></h2>
+<div class="road" style="grid-template-columns:repeat(3,1fr)">
+<div data-s="1"><div class="p"><em>今天</em><b>連上了</b><span class="t">先拿一件小工作試試</span></div></div>
+<div data-s="2"><div class="p"><em>1/18 前</em><b>寫下明年的目標</b><span class="t">寫在 Confluence</span></div></div>
+<div data-s="3"><div class="p"><em>1/29 前</em><b>換到公司帳號</b><span class="t">搬好記憶，停止個人 Plus 續訂</span></div></div>
+</div>
+<p class="sub" data-s="4"><span class="g g-all g-brand g-digi g-chan g-prod g-stage g-cx">中間會有 AI Agent 培訓，場次確定後通知大家。</span><span class="g g-fin">培訓的安排，確定後另外通知。</span></p>
+</section>
+
+<section class="s" data-t="Q&amp;A 1 帳號和費用" data-v="hide">
+<div class="k">Q&amp;A　1 / 3</div>
+<h2>你可能想問：<span class="y">帳號和費用</span></h2>
+<div class="quiz qa">
+<div class="card" role="button" tabindex="0"><div><div class="face"><p>個人帳號要刪掉嗎？</p></div><div class="face back ans"><p>不用。工作用公司帳號，私人的事用個人帳號</p></div></div></div>
+<div class="card" role="button" tabindex="0"><div><div class="face"><p>我的 Plus 剛續訂，費用還能申請嗎？</p></div><div class="face back ans"><p>看收據起始日。1/28 以前可以，1/29（含）以後不受理</p></div></div></div>
+<div class="card" role="button" tabindex="0"><div><div class="face"><p>取消 Plus，舊對話會不見嗎？</p></div><div class="face back ans"><p>不會，變成免費版，還能登入和匯出。不要刪除帳號</p></div></div></div>
+<div class="card" role="button" tabindex="0"><div><div class="face"><p>用手機訂閱的，怎麼取消？</p></div><div class="face back ans"><p>合併也不會自動取消，要自己到手機的訂閱設定取消</p></div></div></div>
+<div class="card" role="button" tabindex="0"><div><div class="face"><p>功能會比個人 Plus 少嗎？</p></div><div class="face back ans"><p>工作常用的都有。少數功能沒有，新功能可能比較晚開放</p></div></div></div>
+<div class="card" role="button" tabindex="0"><div><div class="face"><p>離職時，公司帳號怎麼辦？</p></div><div class="face back ans"><p>帳號會停用，對話和檔案屬於公司。私人內容不要放</p></div></div></div>
+</div>
+</section>
+
+<section class="s" data-t="Q&amp;A 2 隱私和資料" data-v="hide">
+<div class="k">Q&amp;A　2 / 3</div>
+<h2>你可能想問：<span class="y">隱私和資料</span></h2>
+<div class="quiz qa">
+<div class="card" role="button" tabindex="0"><div><div class="face"><p>公司看得到我的對話嗎？</p></div><div class="face back ans"><p>同事看不到。管理員有權限，沒有必要不會去看</p></div></div></div>
+<div class="card" role="button" tabindex="0"><div><div class="face"><p>我的對話會拿去訓練 AI 嗎？</p></div><div class="face back ans"><p>公司工作區預設不會。按讚、倒讚的對話可能會被使用</p></div></div></div>
+<div class="card" role="button" tabindex="0"><div><div class="face"><p>公司知道我查了什麼嗎？</p></div><div class="face back ans"><p>會記錄誰、何時、查了什麼，不記錄結果。每月檢查一次</p></div></div></div>
+<div class="card" role="button" tabindex="0"><div><div class="face"><p>帳號合併後，可以再分開嗎？</p></div><div class="face back ans"><p>不行。合併前先刪掉私人對話，重要的另外存一份</p></div></div></div>
+<div class="card" role="button" tabindex="0"><div><div class="face"><p>顧客名單拿掉姓名就可以嗎？</p></div><div class="face back ans"><p>還不行。電話、地址、Email、生日、會員編號也要先拿掉</p></div></div></div>
+<div class="card" role="button" tabindex="0"><div><div class="face"><p>怎麼知道現在用的是公司帳號？</p></div><div class="face back ans"><p>看畫面上的工作區名稱。工作前先確認一次</p></div></div></div>
+</div>
+</section>
+
+<section class="s" data-t="Q&amp;A 3 8TDB 和平常使用" data-v="hide">
+<div class="k">Q&amp;A　3 / 3</div>
+<h2>你可能想問：<span class="y">8TDB 和平常使用</span></h2>
+<div class="quiz qa">
+<div class="card" role="button" tabindex="0"><div><div class="face"><p>為什麼有些數據查不到？</p></div><div class="face back ans"><p>每個人的權限不同。工作需要時，請主管聯絡我</p></div></div></div>
+<div class="card" role="button" tabindex="0"><div><div class="face"><p>會不會不小心改到公司的數據？</p></div><div class="face back ans"><p>不會。8TDB 只能查，不能改</p></div></div></div>
+<div class="card" role="button" tabindex="0"><div><div class="face"><p>AI 的數字和報表不一樣？</p></div><div class="face back ans"><p>問它用哪份資料、更新到哪天、怎麼算。還是不對就告訴我</p></div></div></div>
+<div class="card" role="button" tabindex="0"><div><div class="face"><p>金鑰不見了，或被別人看到？</p></div><div class="face back ans"><p>馬上告訴我，並在 AI 之塔按「申請重發」，舊的會停用</p></div></div></div>
+<div class="card" role="button" tabindex="0"><div><div class="face"><p>用量用完了怎麼辦？</p></div><div class="face back ans"><p>ChatGPT 先看有沒有「重置」（設定 → 用量），沒有就等恢復</p></div></div></div>
+<div class="card" role="button" tabindex="0"><div><div class="face"><p>Codex 也可以連 8TDB 嗎？</p></div><div class="face back ans"><p>培訓時會一起連線，現在先不用自己設定</p></div></div></div>
+</div>
+</section>
+
+<section class="s fin" data-t="結尾" data-v="full" data-day="1">
+<h1>你的家，<span class="y">亮了</span></h1>
+<div class="do3">
+<div class="p" data-s="1"><em>1</em>明天，拿一件自己的工作<br><span class="y">問 AI 一次</span></div>
+<div class="p" data-s="2"><em>2</em>1/18 前<br><span class="y">寫下明年的目標</span></div>
+<div class="p" data-s="3"><em>3</em>1/29 前<br><span class="y">搬好記憶，停止個人 Plus 續訂</span></div>
+</div>
+<p class="sub" data-s="4"><b>不會沒關係，來找我。我們一起學會。</b></p>
+</section>
+
+<div id="pick" data-noedit></div>
+</div>
+<nav class="nav" data-noedit><button id="bp">← 上一步</button><button id="bn">下一步 →</button><button id="bf">F 全螢幕</button></nav>
+<script>
+(function(){
+'use strict';
+var $=function(q,r){return (r||document).querySelector(q)},$$=function(q,r){return [].slice.call((r||document).querySelectorAll(q))};
+var stage=$('#stage'),A=$$('.s'),S=A,cur=0,step=0,t0=0,G='all';
+var GS={all:['共用',5],brand:['品牌授權策略組',5],fin:['財務・資訊',7],digi:['數位行銷組',5],chan:['通路整合組',5],prod:['學習商品開發組',5],stage:['表演・總管理處',5],cx:['CX計劃處',6]};
+/* 城市背景 */
+(function(){var sd=20270,r=function(){sd=(sd*16807)%2147483647;return sd/2147483647},h='',x=-10;
+ function row(cls,min,max,dens){x=-1260;while(x<3180){var w=60+r()*80,H=min+r()*(max-min),y=500-H;h+='<rect class="'+cls+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+H+'"/>';
+  for(var a=x+12;a<x+w-14;a+=22)for(var b=y+16;b<484;b+=30)if(r()<dens)h+='<rect class="w" data-n="'+(1+Math.floor(r()*5))+'" style="transition-delay:'+(r()*1.8).toFixed(2)+'s" x="'+a+'" y="'+b+'" width="10" height="14"/>';x+=w+4}}
+ row('far',150,330,.42);row('near',60,170,.5);$('#fill').innerHTML=h})();
+function maxS(s){if($('.qa',s))return 0;if($('.card',s))return $$('.card',s).length;if($('#homes',s))return $$('.home').length;return $$('[data-s]',s).reduce(function(m,e){return Math.max(m,+e.dataset.s)},0)}
+function lit(){var n=0;S.forEach(function(s,i){var l=+s.dataset.lit||0;if(l&&(i<cur||(i===cur&&step>=maxS(s))))n=Math.max(n,l)});return n}
+function paint(){var n=lit(),now=+S[cur].dataset.lit||0,c=$('#city');
+ $$('.bd').forEach(function(b){var k=+b.dataset.b;b.classList.toggle('on',k<=n);b.classList.toggle('now',k===now&&k>n)});
+ $$('.w').forEach(function(w){w.classList.toggle('on',+w.dataset.n<=n)});
+ $$('#lamps i').forEach(function(l,i){l.classList.toggle('on',i<n)});
+ c.classList.toggle('b3',n>=3)}
+var tk=0,pt=[],P=[];
+function type(s){var el=$('[data-type]',s);if(!el)return;var id=++tk,sp=$$('.g',el).filter(function(e){return getComputedStyle(e).display!=='none'})[0]||el;
+ if(!sp._t)sp._t=sp.textContent;var f=sp._t,i=0,cu=document.createElement('span');cu.className='cur';$$('.cur',el).forEach(function(e){e.remove()});sp.textContent='';el.appendChild(cu);
+ (function go(){if(id!==tk){sp.textContent=f;cu.remove();return}sp.textContent=f.slice(0,i);if(i++<f.length)setTimeout(go,46);else setTimeout(function(){cu.remove()},900)})()}
+function apply(){var s=S[cur];$$('[data-s]',s).forEach(function(e){e.classList.toggle('is-on',+e.dataset.s<=step)});
+ $$('.card',s).forEach(function(c,i){c.classList.toggle('open',i<step)});
+ if($('#homes',s)){$$('.home').forEach(function(h,i){h.classList.toggle('on',i<step)});homeTxt()}
+ paint();note()}
+function show(i,end){tk++;pt.forEach(clearTimeout);pt=[];P=[];cur=Math.max(0,Math.min(S.length-1,i));A.forEach(function(s){s.classList.toggle('on',s===S[cur])});var s=S[cur];
+ stage.dataset.view=s.dataset.v;stage.classList.toggle('day',!!s.dataset.day);$('#pick').classList.toggle('off',cur!==0);
+ $('#pg').textContent=(cur+1)+' / '+S.length;stop();step=end?maxS(s):0;apply();if(!end)type(s);if(s.dataset.day)party(12);
+ if(cur>0&&!t0)t0=Date.now();if(cur===0)t0=0;hash()}
+function next(){var s=S[cur];if(step<maxS(s)){step++;apply();if(s.dataset.lit&&step===maxS(s))party($('#homes',s)?14:2)}else if(cur<S.length-1)show(cur+1)}
+function prev(){if(step>0){step--;apply()}else if(cur>0)show(cur-1,true)}
+function hash(){try{history.replaceState(null,'','#g='+G+'&s='+(cur+1))}catch(e){}}
+/* 組別 */
+function group(g){G=GS[g]?g:'all';S=A.filter(function(s){return !s.dataset.only||G==='all'||s.dataset.only===G});$('#pg').textContent=(cur+1)+' / '+S.length;stage.dataset.g=G;$$('#pick button').forEach(function(b){b.classList.toggle('on',b.dataset.g===G)});homes(GS[G][1]);hash()}
+Object.keys(GS).forEach(function(g){var b=document.createElement('button');b.textContent=GS[g][0];b.dataset.g=g;b.onclick=function(){group(g);b.blur()};$('#pick').appendChild(b)});
+/* 家 */
+function homes(n){n=Math.max(1,Math.min(12,n));$('#homes').innerHTML=Array(n+1).join('<button class="home" aria-label="點亮一家"><svg viewBox="0 0 100 100"><rect class="hb" x="70" y="16" width="10" height="24"/><path class="hb" d="M18 96V50h64v46z"/><path class="hb" d="M6 53 50 14l44 39z"/><rect class="hw" x="28" y="60" width="18" height="16"/><path class="hw" d="M57 96V64h15v32z"/></svg></button>');
+ if(n>7)$$('.home').forEach(function(h){h.style.width=h.style.height='140px'});homeTxt()}
+function homeTxt(){var a=$$('.home').length,o=$$('.home.on').length;$('#hc').innerHTML=o===a?'<span class="y">全部亮了！</span>':'亮燈 <span class="y">'+o+'</span> / '+a+' 家'}
+$('#homes').onclick=function(e){var h=e.target.closest('.home');if(!h)return;h.blur();var all=$$('.home').length;if(h.classList.contains('on')){step=Math.max(0,step-1)}else step=Math.min(all,step+1);apply();if(step===all)party(14)};
+function chg(d){homes($$('.home').length+d);step=Math.min(step,$$('.home').length);apply()}
+$('#hm').onclick=function(){this.blur();chg(-1)};$('#hp').onclick=function(){this.blur();chg(1)};
+$$('.card').forEach(function(c){c.onclick=function(){c.classList.toggle('open')};c.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();c.classList.toggle('open')}}});
+$$('.ask button').forEach(function(b){b.onclick=function(){var p=$('p',b.parentNode),v=$$('.g',p).filter(function(e){return getComputedStyle(e).display!=='none'})[0]||p,t=v.textContent.trim(),ok=function(){b.textContent='已複製';setTimeout(function(){b.textContent='複製'},1500)};b.blur();
+ function old(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();if(document.execCommand('copy'))ok();a.remove()}
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,old);else old()}});
+/* 倒數 */
+var ti=0;function stop(){clearInterval(ti);ti=0;$('#timer').className=''}
+function timer(){var m=+S[cur].dataset.min;if(ti||$('#timer').classList.contains('on'))return stop();if(!m)return;var e=Date.now()+m*60000,T=$('#timer');T.className='on';
+ function d(){var r=Math.max(0,Math.ceil((e-Date.now())/1000));T.textContent=Math.floor(r/60)+':'+('0'+r%60).slice(-2);if(!r){clearInterval(ti);ti=0;T.className='on end';T.textContent='時間到'}}d();ti=setInterval(d,250)}
+
+function note(){}
+function full(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+function key(e){var t=e.target;if(t&&(t.isContentEditable||/INPUT|TEXTAREA/.test(t.tagName))||e.ctrlKey||e.metaKey||e.altKey)return;var k=e.key;
+ if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].indexOf(k)>=0){if(t&&t.closest&&t.closest('button,a')&&(k===' '||k==='Enter'))return;e.preventDefault();next()}
+ else if(['ArrowLeft','ArrowUp','PageUp'].indexOf(k)>=0){e.preventDefault();prev()}
+ else if(k==='Home')show(0);else if(k==='End')show(S.length-1);else if(/^f$/i.test(k))full()}
+addEventListener('keydown',key);
+var mt=0;addEventListener('mousemove',function(){document.body.classList.add('mv');clearTimeout(mt);mt=setTimeout(function(){document.body.classList.remove('mv')},2200)});
+[['#bp',prev],['#bn',next],['#bf',full]].forEach(function(a){$(a[0]).onclick=function(){this.blur();a[1]()}});
+/* 星星與煙火 */
+var cv=$('#fx'),c=cv.getContext('2d'),st=[],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+for(var i=0;i<150;i++)st.push([Math.random()*1920,Math.random()*640,.6+Math.random()*1.8,Math.random()*6.3]);
+function boom(){var x=250+Math.random()*1420,y=110+Math.random()*330,col=['255,224,138','111,211,247','255,154,168','91,227,168'][Math.floor(Math.random()*4)];for(var i=0;i<64;i++){var a=i/64*6.283,v=2.5+Math.random()*5;P.push([x,y,Math.cos(a)*v,Math.sin(a)*v,1,col])}}
+function party(n){if(still)return;for(var i=0;i<n;i++)pt.push(setTimeout(boom,i*330))}
+(function fr(t){c.clearRect(0,0,1920,1080);st.forEach(function(s){c.fillStyle='rgba(255,255,255,'+(.25+.5*Math.abs(Math.sin(t/1400+s[3])))+')';c.beginPath();c.arc(s[0],s[1],s[2],0,6.3);c.fill()});
+ P=P.filter(function(p){return p[4]>0});P.forEach(function(p){p[0]+=p[2];p[1]+=p[3];p[2]*=.975;p[3]=p[3]*.975+.05;p[4]-=.012;c.fillStyle='rgba('+p[5]+','+Math.max(0,p[4])+')';c.beginPath();c.arc(p[0],p[1],3.4,0,6.3);c.fill()});if(!still)requestAnimationFrame(fr)})(0);
+function fit(){var k=Math.min(document.documentElement.clientWidth/1920,document.documentElement.clientHeight/1080);stage.style.transform='translate('+(document.documentElement.clientWidth-1920*k)/2+'px,'+(document.documentElement.clientHeight-1080*k)/2+'px) scale('+k+')'}
+addEventListener('resize',fit);fit();
+var m0=location.hash,m=m0.match(/g=(\w+)&s=(\d+)/);group(m?m[1]:'all');show(m?+m[2]-1:0,/&e=1/.test(m0));
+})();
+</script>
+</body>
+</html>
